@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BABY SOUL: DETERMINACIÓN — Creado por Andy alias Baby</title>
+  <style>
+    :root {
+      --bg: #050509;
+      --panel: #0d101c;
+      --borde: #ffffff;
+      --texto: #ffffff;
+      --gris: #9ca3af;
+      --naranja: #ff9f1c;
+      --amarillo: #ffe600;
+      --rojo: #ff2a55;
+      --verde: #22e584;
+      --cian: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Courier New", Courier, monospace;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(255, 42, 85, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--texto);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 670px;
+      background: linear-gradient(180deg, #090b12 0%, var(--bg) 100%);
+      border: 3px solid var(--borde);
+      border-radius: 12px;
+      box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.08),
+        0 18px 50px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(56, 189, 248, 0.12);
+      overflow: hidden;
+    }
+
+    .pantalla {
+      display: none;
+      padding: 22px;
+    }
+
+    .pantalla.activa {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .oculto {
+      display: none !important;
+    }
+
+    /* INICIO */
+    .inicio-box {
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--cian);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--cian);
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      border-radius: 3px;
+    }
+
+    .titulo {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(180deg, #fff59d 0%, var(--amarillo) 55%, var(--naranja) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(255, 230, 0, 0.28));
+      margin-bottom: 4px;
+    }
+
+    .subtitulo {
+      color: var(--rojo);
+      font-size: 0.95rem;
+      letter-spacing: 5px;
+      text-shadow: 0 0 12px rgba(255, 42, 85, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .desc {
+      color: #d1d5db;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .reglas-card {
+      border: 2px solid #2e364f;
+      background: rgba(13, 16, 28, 0.85);
+      padding: 12px 15px;
+      text-align: left;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      border-radius: 6px;
+    }
+
+    .reglas-card li {
+      list-style: none;
+      margin-bottom: 5px;
+    }
+
+    .creditos-box {
+      font-size: 0.8rem;
+      color: #e5e7eb;
+      border: 1px dashed #374151;
+      padding: 8px 10px;
+      margin-bottom: 16px;
+      border-radius: 4px;
+    }
+
+    .creditos-box strong {
+      color: var(--amarillo);
+    }
+
+    code {
+      background: #1b2033;
+      border: 1px solid #374151;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--amarillo);
+    }
+
+    .btn-ut {
+      background: #05060b;
+      color: var(--naranja);
+      border: 3px solid var(--naranja);
+      padding: 12px 24px;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.1s ease, background 0.12s ease, color 0.12s ease;
+    }
+
+    .btn-ut:hover {
+      background: var(--naranja);
+      color: #000000;
+      transform: translateY(-1px);
+    }
+
+    /* BATALLA */
+    .enemigo-zona {
+      text-align: center;
+      padding: 10px 8px 12px;
+      border-bottom: 2px solid #23293d;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.04), transparent 70%);
+    }
+
+    .enemigo-nombre {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .enemigo-hp-wrap {
+      width: 250px;
+      height: 13px;
+      background: #2b1018;
+      border: 2px solid #ffffff;
+      margin: 5px auto 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .enemigo-hp-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--verde);
+      transition: width 0.15s ease, background 0.2s ease;
+    }
+
+    #sprite-enemigo {
+      display: block;
+      margin: 0 auto;
+      background: transparent;
+    }
+
+    .dialogo-enemigo {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: #f3f4f6;
+      min-height: 22px;
+      font-style: italic;
+    }
+
+    .estado-buff {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      border-radius: 999px;
+      border: 1px solid var(--cian);
+      color: var(--cian);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* CAJA DE BATALLA Y NARRATIVA */
+    .caja-batalla-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 12px 8px 8px;
+    }
+
+    #arena {
+      border: 3px solid var(--borde);
+      background: #000000;
+      display: block;
+      max-width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #arena.daño-flash {
+      border-color: var(--rojo);
+      box-shadow: 0 0 18px rgba(255, 42, 85, 0.55);
+    }
+
+    #arena.cura-flash {
+      border-color: var(--verde);
+      box-shadow: 0 0 18px rgba(34, 229, 132, 0.45);
+    }
+
+    /* PANEL DE HISTORIA / ANTES DE HABLAR / CONVERSACIÓN */
+    #panel-dialogo {
+      position: absolute;
+      inset: 12px 8px 8px;
+      background: rgba(3, 4, 8, 0.98);
+      border: 3px solid var(--borde);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 4;
+    }
+
+    .dialogo-cabecera {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      letter-spacing: 1.4px;
+      color: var(--amarillo);
+      border-bottom: 1px solid #262d42;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .dialogo-tipo {
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--cian);
+      color: var(--cian);
+      background: rgba(56, 189, 248, 0.08);
+      white-space: nowrap;
+    }
+
+    .dialogo-hablante {
+      font-size: 0.95rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .dialogo-texto {
+      font-size: 0.91rem;
+      line-height: 1.5;
+      color: #f9fafb;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .dialogo-pie {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #2e364f;
+      font-size: 0.78rem;
+      color: var(--gris);
+    }
+
+    .btn-dialogo {
+      background: #000;
+      color: var(--amarillo);
+      border: 2px solid var(--amarillo);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      letter-spacing: 1px;
+    }
+
+    .btn-dialogo:hover {
+      background: var(--amarillo);
+      color: #000;
+    }
+
+    /* BARRA DE ATAQUE ESTILO UNDERTALE */
+    #barra-ataque-panel {
+      position: absolute;
+      inset: 12px 8px 8px;
+      background: rgba(0, 0, 0, 0.96);
+      border: 3px solid var(--borde);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px;
+      z-index: 3;
+    }
+
+    .barra-titulo {
+      color: var(--amarillo);
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-size: 1rem;
+      text-shadow: 0 0 10px rgba(255, 230, 0, 0.35);
+    }
+
+    .barra-pista {
+      position: relative;
+      width: 92%;
+      max-width: 490px;
+      height: 46px;
+      background: #10131f;
+      border: 2px solid #ffffff;
+      overflow: hidden;
+    }
+
+    .zona-buena {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 36%;
+      width: 28%;
+      background: rgba(250, 204, 21, 0.22);
+      border-left: 2px dashed var(--amarillo);
+      border-right: 2px dashed var(--amarillo);
+    }
+
+    .zona-perfecta {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 46%;
+      width: 8%;
+      background: rgba(34, 229, 132, 0.48);
+      border-left: 2px solid var(--verde);
+      border-right: 2px solid var(--verde);
+    }
+
+    #cursor-barra {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 10px;
+      background: var(--cian);
+      box-shadow: 0 0 14px var(--cian);
+      left: 0%;
+    }
+
+    .barra-ayuda {
+      font-size: 0.82rem;
+      color: #d1d5db;
+    }
+
+    /* STATS JUGADOR */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      border-top: 2px solid #23293d;
+      background: rgba(13, 16, 28, 0.65);
+    }
+
+    .hp-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hp-pista {
+      width: 105px;
+      height: 15px;
+      background: #4c0d1c;
+      border: 1px solid #ffffff;
+      overflow: hidden;
+    }
+
+    #hp-jugador-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--amarillo);
+      transition: width 0.12s ease;
+    }
+
+    .puntos-badge {
+      color: var(--amarillo);
+    }
+
+    /* BOTONES DE ACCIÓN */
+    .acciones-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 10px 14px 16px;
+    }
+
+    .btn-accion {
+      background: #05060b;
+      color: var(--naranja);
+      border: 3px solid var(--naranja);
+      padding: 10px 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.08s ease, background 0.1s ease, color 0.1s ease;
+    }
+
+    .btn-accion:hover:not(:disabled),
+    .btn-accion.seleccionado:not(:disabled) {
+      background: var(--naranja);
+      color: #000000;
+      box-shadow: 0 0 12px rgba(255, 159, 28, 0.35);
+    }
+
+    .btn-accion:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-accion.curar {
+      color: var(--verde);
+      border-color: var(--verde);
+    }
+
+    .btn-accion.curar:hover:not(:disabled),
+    .btn-accion.curar.seleccionado:not(:disabled) {
+      background: var(--verde);
+      color: #000000;
+      box-shadow: 0 0 12px rgba(34, 229, 132, 0.35);
+    }
+
+    .btn-accion.enfocar {
+      color: var(--cian);
+      border-color: var(--cian);
+    }
+
+    .btn-accion.enfocar:hover:not(:disabled),
+    .btn-accion.enfocar.seleccionado:not(:disabled) {
+      background: var(--cian);
+      color: #000000;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    /* RESULTADOS */
+    .final-box {
+      text-align: center;
+      padding: 18px 10px;
+    }
+
+    .final-titulo {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .final-puntos {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--amarillo);
+      border: 2px solid var(--amarillo);
+      background: rgba(255, 230, 0, 0.08);
+      display: inline-block;
+      padding: 8px 18px;
+      margin-bottom: 14px;
+    }
+
+    .final-texto {
+      color: #d1d5db;
+      margin-bottom: 20px;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- PANTALLA DE INICIO -->
+    <section id="pantalla-inicio" class="pantalla activa inicio-box">
+      <div class="tag">EDUCACIÓN PARA EL TRABAJO • COMPUTACIÓN</div>
+      <h1 class="titulo">BABY SOUL</h1>
+      <div class="subtitulo">DETERMINACIÓN</div>
+      <p class="desc">
+        <strong>Objetivo:</strong> Supera los 4 capítulos derrotando a cada guardián y al <strong>Boss Final</strong>, acumulando la mayor puntuación posible sin quedarte sin HP.
+      </p>
+      <ul class="reglas-card">
+        <li>📖 <strong>Historia y diálogos:</strong> Avanza con <code>Espacio</code> / <code>Enter</code> / <code>Z</code> o clic en el botón.</li>
+        <li>❤️ <strong>Esquivar:</strong> Mueve el ALMA roja con <code>WASD</code> o <code>Flechas</code> y recoge <strong>orbes verdes</strong> (+HP y +puntos).</li>
+        <li>⚔️ <strong>ATACK / ✦ ENFOCAR / ♥ CURAR:</strong> Detén la barra en el centro verde para hacer daño crítico y sumar más puntos.</li>
+      </ul>
+      <div class="creditos-box">
+        <strong>Creador:</strong> Andy alias Baby • Especialidad de Computación (HTML5, CSS3 y JavaScript)
+      </div>
+      <button id="btn-empezar" class="btn-ut">▶ JUGAR</button>
+    </section>
+
+    <!-- PANTALLA DE JUEGO -->
+    <section id="pantalla-batalla" class="pantalla">
+      <div class="enemigo-zona">
+        <div id="enemigo-nombre" class="enemigo-nombre">CAPÍTULO 1 • CAPITÁN UNDYN-BABY</div>
+        <div class="enemigo-hp-wrap">
+          <div id="enemigo-hp-fill" class="enemigo-hp-fill"></div>
+        </div>
+        <canvas id="sprite-enemigo" width="230" height="136"></canvas>
+        <div id="dialogo-enemigo" class="dialogo-enemigo">* El aire vibra con tensión...</div>
+        <div id="estado-buff" class="estado-buff oculto">✦ ENFOQUE ACTIVO: +DAÑO / -DAÑO RIVAL</div>
+      </div>
+
+      <div class="caja-batalla-wrap">
+        <canvas id="arena" width="540" height="240"></canvas>
+
+        <!-- PANEL DE HISTORIA / ANTES DE HABLAR / CONVERSACIÓN -->
+        <div id="panel-dialogo" class="oculto">
+          <div class="dialogo-cabecera">
+            <span id="dialogo-capitulo">PRÓLOGO</span>
+            <span id="dialogo-tipo" class="dialogo-tipo">HISTORIA</span>
+            <span id="dialogo-contador">1/2</span>
+          </div>
+          <div id="dialogo-hablante" class="dialogo-hablante">NARRADOR</div>
+          <div id="dialogo-cuerpo" class="dialogo-texto">...</div>
+          <div class="dialogo-pie">
+            <span>Avanza con <code>ESPACIO / ENTER / Z</code></span>
+            <button id="btn-siguiente-dialogo" class="btn-dialogo">CONTINUAR ▶</button>
+          </div>
+        </div>
+
+        <!-- BARRA DE ATAQUE -->
+        <div id="barra-ataque-panel" class="oculto">
+          <div class="barra-titulo">¡DETÉN LA BARRA EN EL CENTRO!</div>
+          <div class="barra-pista">
+            <div class="zona-buena"></div>
+            <div class="zona-perfecta"></div>
+            <div id="cursor-barra"></div>
+          </div>
+          <div class="barra-ayuda">Presiona <strong>ESPACIO / ENTER / Z</strong> o haz <strong>CLIC</strong></div>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span id="hud-nivel-txt">NIVEL 1/4</span>
+        <span class="puntos-badge">PTS: <span id="hud-puntos-txt">0</span></span>
+        <div class="hp-box">
+          <span>HP</span>
+          <div class="hp-pista">
+            <div id="hp-jugador-fill"></div>
+          </div>
+          <span id="hp-jugador-txt">30/30</span>
+        </div>
+        <button id="btn-audio" style="background:#111;color:#fff;border:1px solid #555;padding:3px 8px;cursor:pointer;">🔊</button>
+      </div>
+
+      <div class="acciones-grid">
+        <button id="btn-atack" class="btn-accion seleccionado">⚔ ATACK</button>
+        <button id="btn-enfocar" class="btn-accion enfocar">✦ ENFOCAR</button>
+        <button id="btn-curar" class="btn-accion curar">♥ CURAR (<span id="pociones-txt">2</span>)</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE RESULTADOS -->
+    <section id="pantalla-resultado" class="pantalla final-box">
+      <h2 id="final-titulo" class="final-titulo">¡VICTORIA!</h2>
+      <div id="final-puntos" class="final-puntos">PUNTAJE FINAL: 0 PTS</div>
+      <p id="final-texto" class="final-texto">Superaste toda la historia y al Boss Final.</p>
+      <button id="btn-reintentar" class="btn-ut">↻ VOLVER A JUGAR</button>
+    </section>
+  </div>
+
+  <script>
+    const CONFIG = {
+      hpInicial: 30,
+      pocionesIniciales: 2,
+      curacionPocion: 14,
+      curacionOrbe: 4,
+      danoBase: 14,
+      danoMinimo: 6,
+      invulTrasGolpe: 0.62,
+      invulInicioTurno: 0.35,
+      duracionTurnoEnemigo: 5.2,
+      probOrbeCura: 0.13,
+      hitboxRatioAlma: 0.74
+    };
+
+    const PROLOGO = [
+      {
+        tipo: "HISTORIA",
+        hablante: "CRÓNICA DEL SUBSUELO",
+        color: "#ffe600",
+        texto: "* Tras años bajo tierra, la última voluntad del subsuelo despertó dentro de una pequeña ALMA roja: BABY."
+      },
+      {
+        tipo: "HISTORIA",
+        hablante: "CRÓNICA DEL SUBSUELO",
+        color: "#38bdf8",
+        texto: "* Cada guardián pondrá a prueba tu paso antes de que alcances la señal corrupta del núcleo final."
+      }
+    ];
+
+    const ENCUENTROS = [
+      {
+        id: "undyn",
+        capitulo: "CAPÍTULO 1 • PUENTE DE LANZAS",
+        nombre: "CAPITÁN UNDYN-BABY",
+        hpMax: 85,
+        ataque: 9,
+        velocidadBarra: 320,
+        puntosVictoria: 250,
+        color: "#38bdf8",
+        acento: "#ffffff",
+        esBoss: false,
+        vozFreq: 430,
+        ataqueRepresentativo: "LANZAS DE JUSTICIA (Variantes apuntada y lluvia)",
+        preEscena: [
+          {
+            tipo: "ANTES DE HABLAR",
+            hablante: "ESCENA",
+            color: "#9ca3af",
+            texto: "* Avanzas por el puente. Una silueta con hombreras de puntas y coleta alta salta desde lo alto y clava su lanza frente a ti."
+          },
+          {
+            tipo: "ANTES DE HABLAR",
+            hablante: "ESCENA",
+            color: "#38bdf8",
+            texto: "* Ajusta su parche y su armadura blanca resplandece bajo el aire frío antes de dirigirse a ti."
+          }
+        ],
+        conversacion: [
+          {
+            hablante: "CAPITÁN UNDYN-BABY",
+            color: "#38bdf8",
+            texto: "* ¡NGAHHH! ¡No pasarás de este puente, pequeña ALMA! ¡La guardia te pondrá a prueba!"
+          },
+          {
+            hablante: "BABY (ALMA)",
+            color: "#ff2a55",
+            texto: "* Tengo que seguir avanzando. ¡Muéstrame qué tienes!"
+          },
+          {
+            hablante: "CAPITÁN UNDYN-BABY",
+            color: "#38bdf8",
+            texto: "* ¡Esa es la actitud! ¡Esquiva mis lanzas y resiste el impacto!"
+          }
+        ],
+        frases: [
+          "* ¡Undyn-Baby alterna lanzas apuntadas y lluvias en ángulo!",
+          "* ¡Cuidado cuando cambia el ángulo de las lanzas!",
+          "* ¡Aprovecha los orbes verdes cuando aparezcan!"
+        ]
+      },
+      {
+        id: "sans",
+        capitulo: "CAPÍTULO 2 • PASILLO DE SOMBRAS",
+        nombre: "SANS-BABY",
+        hpMax: 115,
+        ataque: 10,
+        velocidadBarra: 370,
+        puntosVictoria: 400,
+        color: "#ffffff",
+        acento: "#38bdf8",
+        esBoss: false,
+        vozFreq: 245,
+        ataqueRepresentativo: "HUESOS DINÁMICOS (Huecos y cruzados)",
+        preEscena: [
+          {
+            tipo: "ANTES DE HABLAR",
+            hablante: "ESCENA",
+            color: "#9ca3af",
+            texto: "* El corredor se vuelve silencioso. En la penumbra, Sans-Baby apoya la espalda en el muro con las manos dentro de su sudadera."
+          },
+          {
+            tipo: "ANTES DE HABLAR",
+            hablante: "ESCENA",
+            color: "#38bdf8",
+            texto: "* Mantiene su sonrisa tranquila y fija su mirada en tu ALMA antes de hablar."
+          }
+        ],
+        conversacion: [
+          {
+            hablante: "SANS-BABY",
+            color: "#ffffff",
+            texto: "* oye, chico. lograste pasar el puente. no está nada mal."
+          },
+          {
+            hablante: "BABY (ALMA)",
+            color: "#ff2a55",
+            texto: "* ¿Vas a intentar detenerme también?"
+          },
+          {
+            hablante: "SANS-BABY",
+            color: "#38bdf8",
+            texto: "* solo quiero ver cómo esquivas una serie de huesos a buen ritmo. no pestañees."
+          }
+        ],
+        frases: [
+          "* ¡Sans-Baby alterna huecos verticales y huesos laterales!",
+          "* ¡Muévete rápido hacia el hueco antes de que cierre!",
+          "* ¡Apunta al centro verde para hacer buen daño!"
+        ]
+      },
+      {
+        id: "asgor",
+        capitulo: "CAPÍTULO 3 • SALÓN DEL TRONO",
+        nombre: "REY ASGOR-BABY",
+        hpMax: 150,
+        ataque: 12,
+        velocidadBarra: 410,
+        puntosVictoria: 600,
+        color: "#ff9f1c",
+        acento: "#ffe600",
+        esBoss: false,
+        vozFreq: 180,
+        ataqueRepresentativo: "LLAMAS DEL TRIDENTE (Barridos y zig-zag)",
+        preEscena: [
+          {
+            tipo: "ANTES DE HABLAR",
+            hablante: "ESCENA",
+            color: "#9ca3af",
+            texto: "* Al cruzar el umbral del salón, el calor aumenta. Rey Asgor-Baby permanece de pie con su tridente y su capa real."
+          },
+          {
+            tipo: "ANTES DE HABLAR",
+            hablante: "ESCENA",
+            color: "#ff9f1c",
+            texto: "* Deja escapar un suspiro grave y se gira despacio hacia ti antes de pronunciar palabra."
+          }
+        ],
+        conversacion: [
+          {
+            hablante: "REY ASGOR-BABY",
+            color: "#ff9f1c",
+            texto: "* Has llegado muy lejos, joven ALMA... Lamento que este choque sea necesario."
+          },
+          {
+            hablante: "BABY (ALMA)",
+            color: "#ff2a55",
+            texto: "* ¡No retrocederé! ¡Estoy listo!"
+          },
+          {
+            hablante: "REY ASGOR-BABY",
+            color: "#ffe600",
+            texto: "* Entonces enfréntate al fuego de mi tridente con toda tu determinación."
+          }
+        ],
+        frases: [
+          "* ¡Llamas de fuego alternan barridos y ráfagas en diagonal!",
+          "* ¡Usa ENFOCAR para reducir su golpe si vas justo de HP!",
+          "* ¡Cada impacto quita mucha vida!"
+        ]
+      },
+      {
+        id: "omega_tv",
+        capitulo: "CAPÍTULO 4 • BOSS FINAL",
+        nombre: "BOSS FINAL • OMEGA-BABY TV",
+        hpMax: 230,
+        ataque: 14,
+        velocidadBarra: 455,
+        puntosVictoria: 1000,
+        color: "#ff2a55",
+        acento: "#22e584",
+        esBoss: true,
+        vozFreq: 125,
+        ataqueRepresentativo: "TORMENTA OMEGA (Pulsos dobles y abanico)",
+        preEscena: [
+          {
+            tipo: "ANTES DE HABLAR",
+            hablante: "ESCENA",
+            color: "#ff2a55",
+            texto: "* Una descarga sacude la sala. Cables gruesos y garras mecánicas rodean un monitor CRT gigante que desciende frente a ti."
+          },
+          {
+            tipo: "ANTES DE HABLAR",
+            hablante: "ESCENA",
+            color: "#22e584",
+            texto: "* La pantalla chisporrotea con estática y muestra una sonrisa burlona mientras su señal se estabiliza."
+          }
+        ],
+        conversacion: [
+          {
+            hablante: "OMEGA-BABY TV",
+            color: "#ff2a55",
+            texto: "* [SEÑAL ACTIVA] ¡¡JAJAJA!! ¡¡MIRA A ESA PEQUEÑA ALMA CREYENDO QUE PUEDE GANAR!!"
+          },
+          {
+            hablante: "BABY (ALMA)",
+            color: "#ffe600",
+            texto: "* ¡No importa qué tan caótico sea tu ataque... esta ALMA no se rendirá!"
+          },
+          {
+            hablante: "OMEGA-BABY TV",
+            color: "#22e584",
+            texto: "* ¡¡BIENVENIDO A LA TORMENTA OMEGA!! ¡¡INTENTA SOBREVIVIR A TODOS MIS PROYECTILES!!"
+          }
+        ],
+        frases: [
+          "* ¡TORMENTA OMEGA: cambia de patrón a mitad del turno!",
+          "* ¡Mantente en movimiento y busca orbes verdes!",
+          "* ¡Un golpe crítico en el centro verde hará gran daño!"
+        ]
+      }
+    ];
+
+    const dom = {
+      pantallaInicio: document.getElementById("pantalla-inicio"),
+      pantallaBatalla: document.getElementById("pantalla-batalla"),
+      pantallaResultado: document.getElementById("pantalla-resultado"),
+      arena: document.getElementById("arena"),
+      spriteEnemigo: document.getElementById("sprite-enemigo"),
+      panelDialogo: document.getElementById("panel-dialogo"),
+      dialogoCapitulo: document.getElementById("dialogo-capitulo"),
+      dialogoTipo: document.getElementById("dialogo-tipo"),
+      dialogoContador: document.getElementById("dialogo-contador"),
+      dialogoHablante: document.getElementById("dialogo-hablante"),
+      dialogoCuerpo: document.getElementById("dialogo-cuerpo"),
+      btnSiguienteDialogo: document.getElementById("btn-siguiente-dialogo"),
+      barraPanel: document.getElementById("barra-ataque-panel"),
+      cursorBarra: document.getElementById("cursor-barra"),
+      btnEmpezar: document.getElementById("btn-empezar"),
+      btnReintentar: document.getElementById("btn-reintentar"),
+      btnAtack: document.getElementById("btn-atack"),
+      btnEnfocar: document.getElementById("btn-enfocar"),
+      btnCurar: document.getElementById("btn-curar"),
+      btnAudio: document.getElementById("btn-audio"),
+      hudNivel: document.getElementById("hud-nivel-txt"),
+      hudPuntos: document.getElementById("hud-puntos-txt"),
+      enemigoNombre: document.getElementById("enemigo-nombre"),
+      enemigoHpFill: document.getElementById("enemigo-hp-fill"),
+      dialogoEnemigo: document.getElementById("dialogo-enemigo"),
+      estadoBuff: document.getElementById("estado-buff"),
+      hpJugadorFill: document.getElementById("hp-jugador-fill"),
+      hpJugadorTxt: document.getElementById("hp-jugador-txt"),
+      pocionesTxt: document.getElementById("pociones-txt"),
+      finalTitulo: document.getElementById("final-titulo"),
+      finalPuntos: document.getElementById("final-puntos"),
+      finalTexto: document.getElementById("final-texto")
+    };
+
+    const ctx = dom.arena.getContext("2d");
+    const sctx = dom.spriteEnemigo.getContext("2d");
+
+    const state = {
+      turno: "menu",
+      colaNarrativa: [],
+      indiceNarrativa: 0,
+      indiceEncuentro: 0,
+      enemigo: null,
+      puntos: 0,
+      hpJugador: CONFIG.hpInicial,
+      hpMaxJugador: CONFIG.hpInicial,
+      pociones: CONFIG.pocionesIniciales,
+      buffAtaqueActivo: false,
+      buffDefensaActivo: false,
+      sonidoOn: true,
+      posCursor: 0,
+      dirCursor: 1,
+      proyectiles: [],
+      particulas: [],
+      estelaAlma: [],
+      tiempoTurnoEnemigo: 0,
+      timerSpawn: 0,
+      patronPaso: 0,
+      flashEnemigo: 0,
+      shakeTimer: 0,
+      shakeMagnitud: 0
+    };
+
+    const alma = {
+      x: dom.arena.width / 2,
+      y: dom.arena.height / 2,
+      tam: 14,
+      vel: 250,
+      invul: 0
+    };
+
+    let audioCtx = null;
+    let animFrame = null;
+    let ultimoTiempo = 0;
+    let timeoutTurno = null;
+    const teclas = {};
+
+    function limpiarTimers() {
+      if (timeoutTurno !== null) {
+        clearTimeout(timeoutTurno);
+        timeoutTurno = null;
+      }
+      if (animFrame !== null) {
+        cancelAnimationFrame(animFrame);
+        animFrame = null;
+      }
+    }
+
+    function programarTransicion(fn, delayMs) {
+      if (timeoutTurno !== null) clearTimeout(timeoutTurno);
+      timeoutTurno = setTimeout(() => {
+        timeoutTurno = null;
+        if (state.turno === "menu" || state.turno === "fin") return;
+        fn();
+      }, delayMs);
+    }
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch (_) {}
+    }
+
+    function beep(freq, dur, tipo = "square", vol = 0.06) {
+      if (!state.sonidoOn || !audioCtx) return;
+      try {
+        const ahora = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = tipo;
+        osc.frequency.setValueAtTime(freq, ahora);
+        gain.gain.setValueAtTime(vol, ahora);
+        gain.gain.exponentialRampToValueAtTime(0.001, ahora + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(ahora);
+        osc.stop(ahora + dur);
+      } catch (_) {}
+    }
+
+    function activarShake(magnitud, duracion) {
+      state.shakeMagnitud = magnitud;
+      state.shakeTimer = duracion;
+    }
+
+    function destelloArena(clase) {
+      dom.arena.classList.remove("daño-flash", "cura-flash");
+      void dom.arena.offsetWidth;
+      dom.arena.classList.add(clase);
+      setTimeout(() => dom.arena.classList.remove(clase), 220);
+    }
+
+    function generarParticulas(x, y, color, cantidad = 10, velocidadMax = 130) {
+      for (let i = 0; i < cantidad; i++) {
+        const ang = (Math.PI * 2 * i) / cantidad + (Math.random() - 0.5) * 0.4;
+        const vel = 35 + Math.random() * velocidadMax;
+        state.particulas.push({
+          x,
+          y,
+          vx: Math.cos(ang) * vel,
+          vy: Math.sin(ang) * vel,
+          tam: 2.5 + Math.random() * 3,
+          vida: 0.28 + Math.random() * 0.25,
+          vidaMax: 0.5,
+          color
+        });
+      }
+    }
+
+    function mostrarPantalla(sec) {
+      [dom.pantallaInicio, dom.pantallaBatalla, dom.pantallaResultado].forEach((s) =>
+        s.classList.remove("activa")
+      );
+      sec.classList.add("activa");
+    }
+
+    function setBotonesActivos(habilitados) {
+      dom.btnAtack.disabled = !habilitados;
+      dom.btnEnfocar.disabled = !habilitados;
+      dom.btnCurar.disabled =
+        !habilitados || state.pociones <= 0 || state.hpJugador >= state.hpMaxJugador;
+    }
+
+    function actualizarHUD() {
+      dom.hudNivel.textContent = `NIVEL ${state.indiceEncuentro + 1}/${ENCUENTROS.length}`;
+      dom.hudPuntos.textContent = state.puntos;
+      dom.enemigoNombre.textContent = state.enemigo.nombre;
+      dom.enemigoNombre.style.color = state.enemigo.color;
+
+      const pctEn = Math.max(0, (state.enemigo.hp / state.enemigo.hpMax) * 100);
+      dom.enemigoHpFill.style.width = `${pctEn}%`;
+      dom.enemigoHpFill.style.background =
+        pctEn > 50 ? "#22e584" : pctEn > 25 ? "#ffe600" : "#ff2a55";
+
+      const pctJug = Math.max(0, (state.hpJugador / state.hpMaxJugador) * 100);
+      dom.hpJugadorFill.style.width = `${pctJug}%`;
+      dom.hpJugadorTxt.textContent = `${Math.max(0, state.hpJugador)}/${state.hpMaxJugador}`;
+
+      dom.pocionesTxt.textContent = state.pociones;
+      dom.estadoBuff.classList.toggle("oculto", !state.buffAtaqueActivo && !state.buffDefensaActivo);
+      setBotonesActivos(state.turno === "jugador");
+    }
+
+    function renderizarLineaNarrativa() {
+      const item = state.colaNarrativa[state.indiceNarrativa];
+      dom.dialogoCapitulo.textContent = state.enemigo.capitulo;
+      dom.dialogoTipo.textContent = item.tipo || "CONVERSACIÓN";
+      dom.dialogoContador.textContent = `${state.indiceNarrativa + 1}/${state.colaNarrativa.length}`;
+      dom.dialogoHablante.textContent = item.hablante;
+      dom.dialogoHablante.style.color = item.color;
+      dom.dialogoCuerpo.textContent = item.texto;
+
+      const esUltima = state.indiceNarrativa === state.colaNarrativa.length - 1;
+      dom.btnSiguienteDialogo.textContent = esUltima ? "¡A PELEAR! ▶" : "CONTINUAR ▶";
+      const freq = item.hablante.includes("BABY (ALMA)")
+        ? 520
+        : item.tipo === "ANTES DE HABLAR" || item.tipo === "HISTORIA"
+          ? 320
+          : state.enemigo.vozFreq;
+      beep(freq, 0.055, "square", 0.04);
+    }
+
+    function avanzarNarrativa() {
+      if (state.turno !== "narrativa") return;
+      if (state.indiceNarrativa < state.colaNarrativa.length - 1) {
+        state.indiceNarrativa += 1;
+        renderizarLineaNarrativa();
+      } else {
+        dom.panelDialogo.classList.add("oculto");
+        state.turno = "jugador";
+        dom.dialogoEnemigo.textContent = `${state.enemigo.frases[0]} [${state.enemigo.ataqueRepresentativo}]`;
+        actualizarHUD();
+        beep(640, 0.09, "triangle", 0.06);
+      }
+    }
+
+    function cargarEncuentro(idx, incluirPrologo = false) {
+      state.indiceEncuentro = idx;
+      const base = ENCUENTROS[idx];
+      state.enemigo = {
+        ...base,
+        hp: base.hpMax
+      };
+      state.colaNarrativa = [
+        ...(incluirPrologo ? PROLOGO : []),
+        ...base.preEscena,
+        ...base.conversacion.map((c) => ({ ...c, tipo: "CONVERSACIÓN" }))
+      ];
+      state.indiceNarrativa = 0;
+      state.buffAtaqueActivo = false;
+      state.buffDefensaActivo = false;
+      state.flashEnemigo = 0;
+      state.particulas = [];
+      state.estelaAlma = [];
+      state.turno = "narrativa";
+      dom.barraPanel.classList.add("oculto");
+      dom.panelDialogo.classList.remove("oculto");
+      setBotonesActivos(false);
+      dom.dialogoEnemigo.textContent = `* ${base.ataqueRepresentativo}`;
+      actualizarHUD();
+      renderizarLineaNarrativa();
+      dibujarSpriteEnemigo(0);
+    }
+
+    function iniciarJuego() {
+      limpiarTimers();
+      initAudio();
+      state.puntos = 0;
+      state.hpMaxJugador = CONFIG.hpInicial;
+      state.hpJugador = CONFIG.hpInicial;
+      state.pociones = CONFIG.pocionesIniciales;
+      state.proyectiles = [];
+      state.particulas = [];
+      state.estelaAlma = [];
+      state.shakeTimer = 0;
+      cargarEncuentro(0, true);
+      mostrarPantalla(dom.pantallaBatalla);
+      ultimoTiempo = performance.now();
+      animFrame = requestAnimationFrame(bucle);
+    }
+
+    function abrirBarraAtaque() {
+      if (state.turno !== "jugador") return;
+      state.turno = "barra";
+      setBotonesActivos(false);
+      state.posCursor = 0;
+      state.dirCursor = 1;
+      dom.cursorBarra.style.left = "0%";
+      dom.barraPanel.classList.remove("oculto");
+      beep(520, 0.08, "triangle");
+    }
+
+    function ejecutarGolpeBarra() {
+      if (state.turno !== "barra") return;
+      dom.barraPanel.classList.add("oculto");
+
+      const distCentro = Math.abs(state.posCursor - 50);
+      let multiplicador = 0.55;
+      let etiqueta = "RASGUÑO";
+      let bonusPuntos = 40;
+
+      if (distCentro <= 4.5) {
+        multiplicador = 1.65;
+        etiqueta = "¡CRÍTICO!";
+        bonusPuntos = 150;
+        beep(880, 0.14, "square", 0.08);
+        activarShake(5.5, 0.18);
+        generarParticulas(dom.arena.width / 2, dom.arena.height / 2, "#ffe600", 16, 165);
+      } else if (distCentro <= 14) {
+        multiplicador = 1.25;
+        etiqueta = "¡BUEN GOLPE!";
+        bonusPuntos = 90;
+        beep(660, 0.1, "triangle", 0.07);
+        activarShake(2.5, 0.12);
+        generarParticulas(dom.arena.width / 2, dom.arena.height / 2, "#22e584", 10, 110);
+      } else {
+        beep(240, 0.12, "sawtooth", 0.06);
+      }
+
+      if (state.buffAtaqueActivo) {
+        multiplicador += 0.35;
+        state.buffAtaqueActivo = false;
+      }
+
+      const dano = Math.max(CONFIG.danoMinimo, Math.round(CONFIG.danoBase * multiplicador));
+      state.enemigo.hp = Math.max(0, state.enemigo.hp - dano);
+      state.puntos += bonusPuntos + dano * 3;
+      state.flashEnemigo = 0.2;
+      dom.dialogoEnemigo.textContent = `* ${etiqueta} ¡${dano} de daño! (+${bonusPuntos + dano * 3} pts)`;
+      actualizarHUD();
+
+      if (state.enemigo.hp <= 0) {
+        state.puntos += state.enemigo.puntosVictoria;
+        actualizarHUD();
+        state.turno = "espera";
+        if (state.indiceEncuentro < ENCUENTROS.length - 1) {
+          beep(784, 0.18, "triangle", 0.09);
+          programarTransicion(() => {
+            cargarEncuentro(state.indiceEncuentro + 1, false);
+          }, 1150);
+        } else {
+          programarTransicion(() => finalizarJuego(true), 650);
+        }
+        return;
+      }
+
+      state.turno = "espera";
+      programarTransicion(iniciarTurnoEnemigo, 850);
+    }
+
+    function accionEnfocar() {
+      if (state.turno !== "jugador") return;
+      state.buffAtaqueActivo = true;
+      state.buffDefensaActivo = true;
+      state.puntos += 25;
+      beep(740, 0.12, "sine", 0.08);
+      dom.dialogoEnemigo.textContent =
+        "* ¡Te enfocaste! Próximo golpe más fuerte y ataque rival reducido.";
+      actualizarHUD();
+      state.turno = "espera";
+      setBotonesActivos(false);
+      programarTransicion(iniciarTurnoEnemigo, 850);
+    }
+
+    function accionCurar() {
+      if (
+        state.turno !== "jugador" ||
+        state.pociones <= 0 ||
+        state.hpJugador >= state.hpMaxJugador
+      ) {
+        return;
+      }
+      state.pociones -= 1;
+      const curacion = Math.min(CONFIG.curacionPocion, state.hpMaxJugador - state.hpJugador);
+      state.hpJugador += curacion;
+      beep(620, 0.14, "sine", 0.08);
+      destelloArena("cura-flash");
+      generarParticulas(dom.arena.width / 2, dom.arena.height / 2, "#22e584", 14, 120);
+      dom.dialogoEnemigo.textContent = `* ¡Recuperaste ${curacion} HP!`;
+      actualizarHUD();
+      state.turno = "espera";
+      setBotonesActivos(false);
+      programarTransicion(iniciarTurnoEnemigo, 850);
+    }
+
+    function iniciarTurnoEnemigo() {
+      state.turno = "enemigo";
+      setBotonesActivos(false);
+      alma.x = dom.arena.width / 2;
+      alma.y = dom.arena.height / 2;
+      alma.invul = CONFIG.invulInicioTurno;
+      state.proyectiles = [];
+      state.estelaAlma = [];
+      state.tiempoTurnoEnemigo = CONFIG.duracionTurnoEnemigo;
+      state.timerSpawn = 0.15;
+      state.patronPaso = 0;
+
+      const idxFrase = Math.floor(Math.random() * state.enemigo.frases.length);
+      dom.dialogoEnemigo.textContent = state.enemigo.frases[idxFrase];
+    }
+
+    function empujarProyectil(x, y, vx, vy, radio = 8, tipo = "dano", forma = "orbe", color = "#ffffff") {
+      state.proyectiles.push({ x, y, vx, vy, radio, tipo, forma, color });
+    }
+
+    // Patrones variados por rival (alterna sub-patrones cada pocos pasos)
+    function generarAtaqueRepresentativo() {
+      if (Math.random() < CONFIG.probOrbeCura) {
+        empujarProyectil(
+          Math.random() * (dom.arena.width - 40) + 20,
+          -10,
+          (Math.random() - 0.5) * 35,
+          125,
+          8,
+          "cura",
+          "orbe",
+          "#22e584"
+        );
+        return;
+      }
+
+      const id = state.enemigo.id;
+      const paso = state.patronPaso++;
+      const sub = Math.floor(paso / 3) % 2;
+
+      if (id === "undyn") {
+        if (sub === 0) {
+          const desdeLateral = paso % 2 === 1;
+          const origenX = desdeLateral
+            ? (paso % 4 === 1 ? -10 : dom.arena.width + 10)
+            : Math.random() * (dom.arena.width - 40) + 20;
+          const origenY = desdeLateral
+            ? Math.random() * (dom.arena.height - 40) + 20
+            : -10;
+          const ang = Math.atan2(alma.y - origenY, alma.x - origenX);
+          const vel = 225;
+          empujarProyectil(origenX, origenY, Math.cos(ang) * vel, Math.sin(ang) * vel, 7.5, "dano", "lanza", "#38bdf8");
+          empujarProyectil(origenX, origenY, Math.cos(ang + 0.25) * (vel * 0.92), Math.sin(ang + 0.25) * (vel * 0.92), 6.5, "dano", "lanza", "#ffffff");
+        } else {
+          const xBase = 50 + ((paso * 115) % (dom.arena.width - 100));
+          const angDesc = Math.PI / 2 + Math.sin(paso * 1.3) * 0.34;
+          empujarProyectil(xBase, -10, Math.cos(angDesc) * 215, Math.sin(angDesc) * 215, 7.5, "dano", "lanza", "#38bdf8");
+        }
+      } else if (id === "sans") {
+        if (sub === 0) {
+          const huecoX = 68 + ((paso * 96) % (dom.arena.width - 136));
+          for (let x = 22; x < dom.arena.width - 18; x += 42) {
+            if (Math.abs(x - huecoX) < 34) continue;
+            empujarProyectil(x, -12, 0, 220, 7.5, "dano", "hueso", "#ffffff");
+          }
+        } else {
+          const desdeIzq = paso % 2 === 0;
+          const yLinea = 34 + ((paso * 52) % (dom.arena.height - 68));
+          empujarProyectil(desdeIzq ? -12 : dom.arena.width + 12, yLinea, desdeIzq ? 235 : -235, 0, 7.5, "dano", "hueso", "#38bdf8");
+          empujarProyectil(95 + ((paso * 120) % (dom.arena.width - 190)), -12, 0, 205, 7, "dano", "hueso", "#ffffff");
+        }
+      } else if (id === "asgor") {
+        if (sub === 0) {
+          const desdeIzq = paso % 2 === 0;
+          const yBase = 36 + ((paso * 46) % (dom.arena.height - 72));
+          empujarProyectil(desdeIzq ? -10 : dom.arena.width + 10, yBase, desdeIzq ? 210 : -210, 0, 8.5, "dano", "llama", "#ff9f1c");
+          empujarProyectil(Math.random() * (dom.arena.width - 30) + 15, -10, (Math.random() - 0.5) * 65, 190, 8, "dano", "llama", "#ffe600");
+        } else {
+          const dirSign = paso % 2 === 0 ? 1 : -1;
+          const xSpawn = dom.arena.width / 2 + dirSign * ((paso % 3) * 95);
+          empujarProyectil(xSpawn, -10, dirSign * 75, 205, 8, "dano", "llama", "#ff9f1c");
+          empujarProyectil(xSpawn - dirSign * 65, -10, -dirSign * 55, 195, 7.5, "dano", "llama", "#ffe600");
+        }
+      } else {
+        if (sub === 0) {
+          const desdeIzq = paso % 2 === 0;
+          empujarProyectil(
+            desdeIzq ? -12 : dom.arena.width + 12,
+            28 + ((paso * 42) % (dom.arena.height - 56)),
+            desdeIzq ? 235 : -235,
+            Math.sin(paso) * 50,
+            8.5,
+            "dano",
+            "pulso",
+            "#ff2a55"
+          );
+          const ox = dom.arena.width / 2 + Math.sin(paso * 1.4) * 165;
+          const angAlma = Math.atan2(alma.y - (-10), alma.x - ox);
+          empujarProyectil(ox, -10, Math.cos(angAlma) * 220, Math.sin(angAlma) * 220, 7.5, "dano", "lanza", "#22e584");
+        } else {
+          const centroX = 90 + ((paso * 110) % (dom.arena.width - 180));
+          for (const offsetAng of [-0.32, 0, 0.32]) {
+            const ang = Math.PI / 2 + offsetAng;
+            empujarProyectil(centroX, -10, Math.cos(ang) * 215, Math.sin(ang) * 215, 7.5, "dano", "pulso", "#ff2a55");
+          }
+        }
+      }
+    }
+
+    function actualizarParticulas(dt) {
+      for (let i = state.particulas.length - 1; i >= 0; i--) {
+        const pt = state.particulas[i];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.vida -= dt;
+        if (pt.vida <= 0) {
+          state.particulas.splice(i, 1);
+        }
+      }
+
+      for (let i = state.estelaAlma.length - 1; i >= 0; i--) {
+        state.estelaAlma[i].alpha -= dt * 3.4;
+        if (state.estelaAlma[i].alpha <= 0) {
+          state.estelaAlma.splice(i, 1);
+        }
+      }
+    }
+
+    function actualizar(dt, tiempoTotal) {
+      if (state.flashEnemigo > 0) {
+        state.flashEnemigo = Math.max(0, state.flashEnemigo - dt);
+      }
+      if (state.shakeTimer > 0) {
+        state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+      }
+
+      actualizarParticulas(dt);
+      dibujarSpriteEnemigo(tiempoTotal);
+
+      if (state.turno === "barra") {
+        const velPct = (state.enemigo.velocidadBarra / 490) * 100;
+        state.posCursor += state.dirCursor * velPct * dt;
+        if (state.posCursor >= 100) {
+          state.posCursor = 100;
+          state.dirCursor = -1;
+        } else if (state.posCursor <= 0) {
+          state.posCursor = 0;
+          state.dirCursor = 1;
+        }
+        dom.cursorBarra.style.left = `${state.posCursor}%`;
+        return;
+      }
+
+      if (state.turno !== "enemigo") return;
+
+      state.tiempoTurnoEnemigo -= dt;
+      if (alma.invul > 0) alma.invul = Math.max(0, alma.invul - dt);
+
+      let dx = 0;
+      let dy = 0;
+      if (teclas["ArrowLeft"] || teclas["KeyA"]) dx -= 1;
+      if (teclas["ArrowRight"] || teclas["KeyD"]) dx += 1;
+      if (teclas["ArrowUp"] || teclas["KeyW"]) dy -= 1;
+      if (teclas["ArrowDown"] || teclas["KeyS"]) dy += 1;
+
+      if (dx !== 0 && dy !== 0) {
+        dx *= Math.SQRT1_2;
+        dy *= Math.SQRT1_2;
+      }
+
+      if (dx !== 0 || dy !== 0) {
+        state.estelaAlma.push({ x: alma.x, y: alma.y, alpha: 0.42 });
+      }
+
+      alma.x += dx * alma.vel * dt;
+      alma.y += dy * alma.vel * dt;
+
+      const marg = alma.tam / 2 + 4;
+      alma.x = Math.max(marg, Math.min(dom.arena.width - marg, alma.x));
+      alma.y = Math.max(marg, Math.min(dom.arena.height - marg, alma.y));
+
+      state.timerSpawn -= dt;
+      if (state.timerSpawn <= 0) {
+        generarAtaqueRepresentativo();
+        const intervaloBase = state.enemigo.id === "sans" ? 0.6 : state.enemigo.esBoss ? 0.36 : 0.44;
+        state.timerSpawn = Math.max(0.26, intervaloBase - state.indiceEncuentro * 0.03);
+      }
+
+      const radioHitboxAlma = (alma.tam / 2) * CONFIG.hitboxRatioAlma;
+
+      for (let i = state.proyectiles.length - 1; i >= 0; i--) {
+        const p = state.proyectiles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+
+        const dist = Math.hypot(p.x - alma.x, p.y - alma.y);
+        if (dist < p.radio + radioHitboxAlma) {
+          state.proyectiles.splice(i, 1);
+
+          if (p.tipo === "cura") {
+            state.hpJugador = Math.min(state.hpMaxJugador, state.hpJugador + CONFIG.curacionOrbe);
+            state.puntos += 35;
+            beep(700, 0.1, "sine", 0.07);
+            destelloArena("cura-flash");
+            generarParticulas(alma.x, alma.y, "#22e584", 9, 95);
+            actualizarHUD();
+          } else if (alma.invul <= 0) {
+            const danoRecibido = state.buffDefensaActivo
+              ? Math.max(4, state.enemigo.ataque - 4)
+              : state.enemigo.ataque;
+            state.buffDefensaActivo = false;
+            state.hpJugador -= danoRecibido;
+            alma.invul = CONFIG.invulTrasGolpe;
+            beep(150, 0.19, "sawtooth", 0.095);
+            activarShake(7, 0.24);
+            destelloArena("daño-flash");
+            generarParticulas(alma.x, alma.y, "#ff2a55", 15, 145);
+            actualizarHUD();
+
+            if (state.hpJugador <= 0) {
+              finalizarJuego(false);
+              return;
+            }
+          }
+          continue;
+        }
+
+        if (
+          p.y > dom.arena.height + 35 ||
+          p.y < -35 ||
+          p.x < -40 ||
+          p.x > dom.arena.width + 40
+        ) {
+          state.proyectiles.splice(i, 1);
+        }
+      }
+
+      if (state.tiempoTurnoEnemigo <= 0) {
+        state.proyectiles = [];
+        state.buffDefensaActivo = false;
+        state.puntos += 60;
+        state.turno = "jugador";
+        actualizarHUD();
+        dom.dialogoEnemigo.textContent = "* ¡Sobreviviste al turno! (+60 pts)";
+      }
+    }
+
+    function dibujarSpriteEnemigo(tiempo = 0) {
+      sctx.clearRect(0, 0, dom.spriteEnemigo.width, dom.spriteEnemigo.height);
+      const en = state.enemigo;
+      if (!en) return;
+
+      const cx = dom.spriteEnemigo.width / 2;
+      const respirar = Math.sin(tiempo * 4.2);
+      const cy = dom.spriteEnemigo.height / 2 + 8 + respirar * 3;
+      const golpeado = state.flashEnemigo > 0;
+      const col = golpeado ? "#ffffff" : en.color;
+      const acento = golpeado ? "#ffffff" : en.acento;
+
+      sctx.save();
+      sctx.translate(cx, cy);
+      if (golpeado) {
+        sctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 4);
+      }
+
+      if (en.id === "undyn") {
+        sctx.strokeStyle = col;
+        sctx.fillStyle = golpeado ? "#374151" : "#07090f";
+        sctx.lineWidth = 2.5;
+
+        const colaOnda = Math.sin(tiempo * 6) * 4;
+        sctx.beginPath();
+        sctx.moveTo(6, -34);
+        sctx.lineTo(40, -48 + colaOnda);
+        sctx.lineTo(30, -34 + colaOnda);
+        sctx.lineTo(42, -26 + colaOnda);
+        sctx.lineTo(10, -24);
+        sctx.closePath();
+        sctx.fill();
+        sctx.stroke();
+
+        sctx.beginPath();
+        sctx.arc(0, -22, 13, 0, Math.PI * 2);
+        sctx.fill();
+        sctx.stroke();
+
+        for (const lado of [-1, 1]) {
+          sctx.beginPath();
+          sctx.moveTo(lado * 12, -24);
+          sctx.lineTo(lado * 25, -30);
+          sctx.lineTo(lado * 20, -21);
+          sctx.lineTo(lado * 25, -16);
+          sctx.lineTo(lado * 12, -17);
+          sctx.closePath();
+          sctx.fill();
+          sctx.stroke();
+        }
+
+        sctx.fillStyle = col;
+        sctx.beginPath();
+        sctx.arc(-5, -23, 2.5, 0, Math.PI * 2);
+        sctx.fill();
+
+        sctx.fillStyle = "#000000";
+        sctx.fillRect(2, -27, 8, 7);
+        sctx.strokeRect(2, -27, 8, 7);
+
+        sctx.strokeStyle = col;
+        sctx.beginPath();
+        sctx.moveTo(-6, -15);
+        sctx.lineTo(6, -15);
+        sctx.stroke();
+
+        for (const lado of [-1, 1]) {
+          sctx.fillStyle = golpeado ? "#374151" : "#07090f";
+          sctx.beginPath();
+          sctx.moveTo(lado * 14, -8);
+          sctx.lineTo(lado * 38, -16);
+          sctx.lineTo(lado * 26, -2);
+          sctx.lineTo(lado * 35, 4);
+          sctx.lineTo(lado * 16, 8);
+          sctx.closePath();
+          sctx.fill();
+          sctx.stroke();
+        }
+
+        sctx.fillStyle = golpeado ? "#374151" : "#07090f";
+        sctx.beginPath();
+        sctx.moveTo(-16, -8);
+        sctx.lineTo(16, -8);
+        sctx.lineTo(22, 26);
+        sctx.lineTo(-22, 26);
+        sctx.closePath();
+        sctx.fill();
+        sctx.stroke();
+
+        sctx.fillStyle = col;
+        sctx.beginPath();
+        sctx.moveTo(0, 12);
+        sctx.lineTo(-10, -2);
+        sctx.lineTo(10, -2);
+        sctx.closePath();
+        sctx.fill();
+
+        sctx.strokeStyle = acento;
+        sctx.beginPath();
+        sctx.moveTo(-38, -26);
+        sctx.lineTo(-46, 34);
+        sctx.moveTo(-46, 34);
+        sctx.lineTo(-52, 24);
+        sctx.moveTo(-46, 34);
+        sctx.lineTo(-39, 26);
+        sctx.stroke();
+      } else if (en.id === "sans") {
+        sctx.strokeStyle = col;
+        sctx.fillStyle = golpeado ? "#374151" : "#07090f";
+        sctx.lineWidth = 2.5;
+
+        sctx.beginPath();
+        sctx.ellipse(0, -22, 18, 15, 0, 0, Math.PI * 2);
+        sctx.fill();
+        sctx.stroke();
+
+        sctx.fillStyle = "#000000";
+        sctx.beginPath();
+        sctx.ellipse(-7, -23, 5, 4, 0, 0, Math.PI * 2);
+        sctx.ellipse(7, -23, 5, 4, 0, 0, Math.PI * 2);
+        sctx.fill();
+
+        sctx.fillStyle = acento;
+        sctx.fillRect(-8, -24, 3, 3);
+        sctx.fillRect(6, -24, 3, 3);
+
+        sctx.fillStyle = "#000000";
+        sctx.beginPath();
+        sctx.moveTo(0, -19);
+        sctx.lineTo(-2.5, -15);
+        sctx.lineTo(2.5, -15);
+        sctx.closePath();
+        sctx.fill();
+
+        sctx.strokeStyle = col;
+        sctx.beginPath();
+        sctx.roundRect(-12, -12, 24, 7, 3);
+        sctx.stroke();
+        for (let x = -6; x <= 6; x += 6) {
+          sctx.beginPath();
+          sctx.moveTo(x, -12);
+          sctx.lineTo(x, -5);
+          sctx.stroke();
+        }
+
+        sctx.fillStyle = golpeado ? "#374151" : "#07090f";
+        sctx.beginPath();
+        sctx.moveTo(-22, -6);
+        sctx.lineTo(22, -6);
+        sctx.lineTo(28, 28);
+        sctx.lineTo(-28, 28);
+        sctx.closePath();
+        sctx.fill();
+        sctx.stroke();
+
+        sctx.beginPath();
+        sctx.moveTo(0, -6);
+        sctx.lineTo(0, 28);
+        sctx.stroke();
+      } else if (en.id === "asgor") {
+        sctx.strokeStyle = col;
+        sctx.fillStyle = golpeado ? "#374151" : "#0a0812";
+        sctx.lineWidth = 2.5;
+
+        for (const lado of [-1, 1]) {
+          sctx.beginPath();
+          sctx.moveTo(lado * 12, -26);
+          sctx.quadraticCurveTo(lado * 28, -36, lado * 24, -46);
+          sctx.stroke();
+        }
+
+        sctx.beginPath();
+        sctx.arc(0, -20, 15, 0, Math.PI * 2);
+        sctx.fill();
+        sctx.stroke();
+
+        sctx.fillStyle = acento;
+        sctx.fillRect(-10, -36, 20, 5);
+
+        sctx.fillStyle = col;
+        sctx.fillRect(-8, -22, 4, 4);
+        sctx.fillRect(4, -22, 4, 4);
+
+        sctx.fillStyle = golpeado ? "#374151" : "#0a0812";
+        sctx.beginPath();
+        sctx.moveTo(-26, -4);
+        sctx.lineTo(26, -4);
+        sctx.lineTo(36, 36);
+        sctx.lineTo(-36, 36);
+        sctx.closePath();
+        sctx.fill();
+        sctx.stroke();
+
+        sctx.strokeStyle = acento;
+        sctx.beginPath();
+        sctx.moveTo(32, -32);
+        sctx.lineTo(32, 34);
+        sctx.moveTo(24, -24);
+        sctx.lineTo(40, -24);
+        sctx.stroke();
+      } else {
+        const estatica = Math.sin(tiempo * 35) * 2;
+        sctx.lineWidth = 2.5;
+
+        for (const lado of [-1, 1]) {
+          for (let k = 0; k < 3; k++) {
+            sctx.strokeStyle = k % 2 === 0 ? "#9ca3af" : col;
+            sctx.beginPath();
+            sctx.moveTo(lado * 22, -16 + k * 10);
+            sctx.bezierCurveTo(
+              lado * 55,
+              -35 + k * 14 + respirar * 6,
+              lado * 72,
+              10 + k * 12,
+              lado * 88,
+              -6 + k * 14
+            );
+            sctx.stroke();
+          }
+        }
+
+        for (const lado of [-1, 1]) {
+          sctx.fillStyle = golpeado ? "#374151" : "#1c3b1b";
+          sctx.strokeStyle = acento;
+          sctx.beginPath();
+          sctx.moveTo(lado * 68, -6);
+          sctx.lineTo(lado * 96, 6 + respirar * 5);
+          sctx.lineTo(lado * 88, 34);
+          sctx.lineTo(lado * 64, 28);
+          sctx.closePath();
+          sctx.fill();
+          sctx.stroke();
+        }
+
+        sctx.fillStyle = golpeado ? "#374151" : "#1f2433";
+        sctx.strokeStyle = "#d1d5db";
+        sctx.fillRect(-34 + estatica * 0.4, -46, 68, 44);
+        sctx.strokeRect(-34 + estatica * 0.4, -46, 68, 44);
+
+        sctx.fillStyle = "#f9fafb";
+        sctx.fillRect(-28 + estatica * 0.4, -41, 56, 34);
+
+        sctx.fillStyle = "#ff2a55";
+        sctx.beginPath();
+        sctx.arc(-11 + estatica * 0.4, -28, 4.5, 0, Math.PI * 2);
+        sctx.arc(11 + estatica * 0.4, -28, 4.5, 0, Math.PI * 2);
+        sctx.fill();
+
+        sctx.strokeStyle = "#090b12";
+        sctx.lineWidth = 2.2;
+        sctx.beginPath();
+        sctx.arc(0 + estatica * 0.4, -20, 15, 0.1 * Math.PI, 0.9 * Math.PI);
+        sctx.stroke();
+
+        sctx.fillStyle = golpeado ? "#374151" : "#6b2d3b";
+        sctx.strokeStyle = col;
+        sctx.beginPath();
+        sctx.ellipse(0, 14, 22, 16, 0, 0, Math.PI * 2);
+        sctx.fill();
+        sctx.stroke();
+
+        sctx.fillStyle = acento;
+        sctx.beginPath();
+        sctx.arc(0, 14, 6 + Math.sin(tiempo * 10) * 1.5, 0, Math.PI * 2);
+        sctx.fill();
+      }
+
+      sctx.restore();
+    }
+
+    function dibujarAlma(x, y, color = "#ff2a55", alpha = 1) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const s = 7;
+      ctx.moveTo(x, y + s * 0.8);
+      ctx.bezierCurveTo(x - s * 1.6, y - s * 0.4, x - s * 0.7, y - s * 1.4, x, y - s * 0.45);
+      ctx.bezierCurveTo(x + s * 0.7, y - s * 1.4, x + s * 1.6, y - s * 0.4, x, y + s * 0.8);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function dibujarProyectil(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      const ang = Math.atan2(p.vy, p.vx);
+
+      if (p.tipo === "cura") {
+        ctx.fillStyle = "#22e584";
+        ctx.beginPath();
+        ctx.arc(0, 0, p.radio, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(34, 229, 132, 0.5)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.radio + 3, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (p.forma === "lanza") {
+        ctx.rotate(ang);
+        ctx.strokeStyle = p.color;
+        ctx.fillStyle = p.color;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(-12, 0);
+        ctx.lineTo(10, 0);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(13, 0);
+        ctx.lineTo(5, -5);
+        ctx.lineTo(7, 0);
+        ctx.lineTo(5, 5);
+        ctx.closePath();
+        ctx.fill();
+      } else if (p.forma === "hueso") {
+        ctx.rotate(ang);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-10, -2.5, 20, 5);
+        ctx.beginPath();
+        ctx.arc(-10, -3, 3.2, 0, Math.PI * 2);
+        ctx.arc(-10, 3, 3.2, 0, Math.PI * 2);
+        ctx.arc(10, -3, 3.2, 0, Math.PI * 2);
+        ctx.arc(10, 3, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (p.forma === "llama") {
+        ctx.rotate(ang);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(11, 0);
+        ctx.quadraticCurveTo(0, -8, -10, -4);
+        ctx.quadraticCurveTo(-5, 0, -10, 4);
+        ctx.quadraticCurveTo(0, 8, 11, 0);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(0, 0, p.radio, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function dibujarArena() {
+      ctx.save();
+      ctx.clearRect(0, 0, dom.arena.width, dom.arena.height);
+
+      if (state.shakeTimer > 0) {
+        const ox = (Math.random() - 0.5) * 2 * state.shakeMagnitud;
+        const oy = (Math.random() - 0.5) * 2 * state.shakeMagnitud;
+        ctx.translate(ox, oy);
+      }
+
+      if (state.turno === "enemigo") {
+        for (const tr of state.estelaAlma) {
+          dibujarAlma(tr.x, tr.y, "#ff2a55", tr.alpha * 0.55);
+        }
+
+        const parp = alma.invul > 0 && Math.floor(alma.invul * 16) % 2 === 0;
+        if (!parp) {
+          dibujarAlma(alma.x, alma.y, "#ff2a55", 1);
+        }
+
+        for (const p of state.proyectiles) {
+          dibujarProyectil(p);
+        }
+      } else {
+        ctx.fillStyle = "#6b7280";
+        ctx.font = "bold 14px Courier New";
+        ctx.textAlign = "center";
+        ctx.fillText(
+          "SELECCIONA ATACK, ENFOCAR O CURAR",
+          dom.arena.width / 2,
+          dom.arena.height / 2
+        );
+      }
+
+      for (const pt of state.particulas) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.vida / pt.vidaMax);
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x - pt.tam / 2, pt.y - pt.tam / 2, pt.tam, pt.tam);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function finalizarJuego(gano) {
+      limpiarTimers();
+      state.turno = "fin";
+      dom.barraPanel.classList.add("oculto");
+      dom.panelDialogo.classList.add("oculto");
+
+      if (gano) {
+        state.puntos += state.hpJugador * 15;
+        dom.finalTitulo.textContent = "¡HISTORIA COMPLETADA!";
+        dom.finalTitulo.style.color = "#22e584";
+        dom.finalTexto.textContent =
+          "Superaste los 4 capítulos, venciste al Boss Final OMEGA-BABY TV y completaste tu misión.";
+        beep(880, 0.2, "triangle", 0.09);
+      } else {
+        dom.finalTitulo.textContent = "GAME OVER";
+        dom.finalTitulo.style.color = "#ff2a55";
+        dom.finalTexto.textContent =
+          "Tu ALMA se quedó sin HP. Observa los patrones de cada rival y usa ENFOCAR o los orbes verdes.";
+      }
+
+      dom.finalPuntos.textContent = `PUNTAJE FINAL: ${state.puntos} PTS`;
+      mostrarPantalla(dom.pantallaResultado);
+    }
+
+    function bucle(timestamp) {
+      const dt = Math.min(0.05, Math.max(0, (timestamp - ultimoTiempo) / 1000));
+      ultimoTiempo = timestamp;
+
+      actualizar(dt, timestamp / 1000);
+      dibujarArena();
+
+      if (state.turno !== "fin" && state.turno !== "menu") {
+        animFrame = requestAnimationFrame(bucle);
+      }
+    }
+
+    dom.btnEmpezar.addEventListener("click", iniciarJuego);
+    dom.btnReintentar.addEventListener("click", iniciarJuego);
+    dom.btnSiguienteDialogo.addEventListener("click", avanzarNarrativa);
+    dom.btnAtack.addEventListener("click", abrirBarraAtaque);
+    dom.btnEnfocar.addEventListener("click", accionEnfocar);
+    dom.btnCurar.addEventListener("click", accionCurar);
+    dom.barraPanel.addEventListener("click", ejecutarGolpeBarra);
+
+    dom.btnAudio.addEventListener("click", () => {
+      state.sonidoOn = !state.sonidoOn;
+      dom.btnAudio.textContent = state.sonidoOn ? "🔊" : "🔇";
+      if (state.sonidoOn) initAudio();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+        e.preventDefault();
+      }
+      teclas[e.code] = true;
+
+      if (e.repeat) return;
+
+      if (state.turno === "narrativa" && (e.code === "Space" || e.code === "Enter" || e.code === "KeyZ")) {
+        avanzarNarrativa();
+      } else if (state.turno === "barra" && (e.code === "Space" || e.code === "Enter" || e.code === "KeyZ")) {
+        ejecutarGolpeBarra();
+      } else if (state.turno === "jugador") {
+        if (e.code === "Space" || e.code === "Enter" || e.code === "KeyZ") {
+          abrirBarraAtaque();
+        } else if (e.code === "KeyE" || e.code === "KeyX") {
+          accionEnfocar();
+        } else if (e.code === "KeyC") {
+          accionCurar();
+        }
+      }
+    });
+
+    document.addEventListener("keyup", (e) => {
+      teclas[e.code] = false;
+    });
+  </script>
+</body>
+</html>
